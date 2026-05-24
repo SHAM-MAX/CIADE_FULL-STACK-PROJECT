@@ -1,0 +1,9 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+NWF-FRE-CMP-447,"Fresno Air Compressor 447","Fresno Beverage Plant - Utility Bay",OPTIMAL,2850,82.0,5.9,2026-05-24T12:52:10.787300
+NWF-FRE-CNV-333,"Fresno Labeling Conveyor Motor 333","Fresno Beverage Plant - Labeling Line",OPTIMAL,1600,71.0,4.7,2026-05-24T12:52:10.787300
+NWF-FRE-FIL-219,"Fresno Bottle Filling Servo 219","Fresno Beverage Plant - Filling Line 2",WARNING,2200,73.0,5.2,2026-05-24T12:52:10.787300
+NWF-FRE-PMP-112,"Fresno CIP Pump Motor 112","Fresno Beverage Plant - CIP Room",OPTIMAL,1800,70.0,4.9,2026-05-24T12:52:10.787300
+NWF-OMA-CNV-422,"Omaha Washdown Conveyor Motor 422","Omaha Processing Plant - Washdown Line",OPTIMAL,1500,70.0,4.8,2026-05-24T12:52:10.787300
+NWF-OMA-CLG-318,"Omaha Ammonia Cooling Compressor 318","Omaha Processing Plant - Cold Storage",FAILURE,3000,64.0,4.4,2026-05-24T12:52:10.787300
+NWF-OMA-PKG-205,"Omaha High-Speed Packaging Motor 205","Omaha Processing Plant - Packaging Hall",WARNING,2400,72.0,5.0,2026-05-24T12:52:10.787300
+NWF-OMA-MIX-101,"Omaha Mixing Line Gear Motor 101","Omaha Processing Plant - Mixing Line 1",OPTIMAL,1320,68.0,4.6,2026-05-24T12:52:10.787300

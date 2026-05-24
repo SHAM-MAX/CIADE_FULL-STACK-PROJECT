@@ -1,0 +1,42 @@
+/* Container Background */
+.bg-panel {
+  background-color: var(--bg-panel);
+}
+
+/* File Icon Box */
+.icon-box {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Hover Effect */
+.hover-item {
+  transition: background-color 0.2s;
+  cursor: default;
+}
+.hover-item:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Download Button */
+.btn-icon {
+  border: 1px solid transparent;
+  width: 35px; height: 35px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+.btn-icon:hover:not(:disabled) {
+  background-color: var(--primary-teal);
+  color: black !important;
+}
+
+/* Filter Button */
+.btn-teal {
+  background-color: var(--primary-teal);
+  color: black;
+  font-weight: 600;
+  border: none;
+}

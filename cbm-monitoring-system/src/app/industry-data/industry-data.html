@@ -1,0 +1,55 @@
+<h4 class="mb-4 fw-bold">Industry Benchmarking</h4>
+
+<div *ngIf="isLoading" class="text-center text-muted py-4">
+  <span class="spinner-border spinner-border-sm me-2"></span>Loading industry data...
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger">
+  {{ errorMessage }}
+</div>
+
+<ng-container *ngIf="benchmark">
+  <div class="row g-4 mb-5">
+    <div class="col-md-6">
+      <div class="card bg-panel border-info p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted small text-uppercase fw-bold">Industry Avg Temperature</span>
+          <div class="icon-circle bg-info-subtle text-info"><i class="bi bi-globe"></i></div>
+        </div>
+        <h1 class="fw-bold text-white mb-2 display-4">{{ benchmark.industryTemperature | number : '1.0-1' }}°C</h1>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card bg-panel border-optimal p-4 h-100 position-relative overflow-hidden">
+        <div class="glow-bg"></div>
+        <div class="d-flex justify-content-between align-items-center mb-3 position-relative z-1">
+          <span class="text-muted small text-uppercase fw-bold">Your Plant Avg Temperature</span>
+          <div class="icon-circle bg-optimal-subtle text-optimal"><i class="bi bi-building"></i></div>
+        </div>
+        <h1 class="fw-bold text-optimal mb-2 display-4 position-relative z-1">
+          {{ benchmark.avgTemperature | number : '1.0-1' }}°C
+        </h1>
+        <span class="badge bg-optimal-subtle text-optimal px-2 py-1 rounded position-relative z-1">
+          {{ benchmark.status }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="fw-bold mb-3">Performance Metrics Breakdown</h5>
+  <div class="card bg-panel border-0 rounded-3 p-4">
+    <div class="row text-center">
+      <div class="col-md-6 border-end border-dark-subtle">
+        <p class="text-muted small mb-1">Avg Vibration (Industry)</p>
+        <h4 class="text-white fw-bold">{{ benchmark.industryVibration | number : '1.0-2' }} mm/s</h4>
+        <small class="text-muted">Your Plant: <span class="text-optimal">{{ benchmark.avgVibration | number : '1.0-2' }} mm/s</span></small>
+      </div>
+      <div class="col-md-6">
+        <p class="text-muted small mb-1">Avg Temperature (Industry)</p>
+        <h4 class="text-white fw-bold">{{ benchmark.industryTemperature | number : '1.0-1' }}°C</h4>
+        <small class="text-muted">Your Plant: <span class="text-optimal">{{ benchmark.avgTemperature | number : '1.0-1' }}°C</span></small>
+      </div>
+    </div>
+  </div>
+</ng-container>

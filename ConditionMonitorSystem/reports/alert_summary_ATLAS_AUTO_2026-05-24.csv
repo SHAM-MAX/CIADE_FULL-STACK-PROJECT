@@ -1,0 +1,5 @@
+Alert ID,Machine Code,Severity,Status,Message,Triggered At,Resolved At
+3,ATL-DET-FAN-415,CRITICAL,OPEN,"Paint booth exhaust fan is overheating above threshold with sustained vibration spike",2026-05-23T21:07:10.787300,
+2,ATL-TOL-CMP-233,WARNING,OPEN,"Compressor discharge temperature is approaching maintenance threshold",2026-05-23T07:07:10.787300,
+4,ATL-DET-HYD-204,WARNING,ACKNOWLEDGED,"Hydraulic motor bearing vibration is trending upward",2026-05-22T09:07:10.787300,
+1,ATL-TOL-CLG-451,INFO,RESOLVED,"Cooling pump returned to nominal flow after inspection",2026-05-17T13:07:10.787300,2026-05-17T17:07:10.787300

@@ -1,0 +1,9 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+ATL-TOL-CLG-451,"Toledo Servo Cooling Pump 451","Toledo Final Assembly - Cooling Loop B",OPTIMAL,2100,72.0,4.5,2026-05-24T12:52:10.787300
+ATL-TOL-PKG-344,"Toledo Parts Packaging Motor 344","Toledo Final Assembly - Kitting Area",OPTIMAL,1650,78.0,5.1,2026-05-24T12:52:10.787300
+ATL-TOL-CMP-233,"Toledo Pneumatic Compressor 233","Toledo Final Assembly - Compressor Room",WARNING,2950,86.0,6.0,2026-05-24T12:52:10.787300
+ATL-TOL-CNV-120,"Toledo Final Line Conveyor Motor 120","Toledo Final Assembly - Trim Line",OPTIMAL,1750,80.0,5.4,2026-05-24T12:52:10.787300
+ATL-DET-FAN-415,"Detroit Paint Booth Exhaust Fan 415","Detroit Assembly Plant - Paint Booth",FAILURE,1200,76.0,5.0,2026-05-24T12:52:10.787300
+ATL-DET-CNC-310,"Detroit CNC Spindle System 310","Detroit Assembly Plant - CNC Cell A",OPTIMAL,3600,74.0,4.8,2026-05-24T12:52:10.787300
+ATL-DET-HYD-204,"Detroit Press Hydraulic Motor 204","Detroit Assembly Plant - Stamping Press 2",WARNING,1450,88.0,6.2,2026-05-24T12:52:10.787300
+ATL-DET-CNV-101,"Detroit Body Shop Conveyor Motor 101","Detroit Assembly Plant - Body Shop Line 1",OPTIMAL,1780,82.0,5.6,2026-05-24T12:52:10.787300

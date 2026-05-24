@@ -1,0 +1,51 @@
+/* src/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  /* THEME COLORS */
+  --bg-dark: #05050f;
+  --bg-panel: #0f1219;
+  --bg-hover: #1a1f2b;
+  
+  --primary-teal: #00d09c;
+  --text-main: #ffffff;
+  
+  /* UPDATED: Brighter, silvery grey for better visibility */
+  --text-muted: #cbd5e1;  
+  
+  --border-color: #1e293b;
+  
+  /* Status Colors */
+  --color-optimal: #10b981;
+  --color-warning: #f59e0b;
+  --color-failure: #ef4444;
+  --color-info:    #0ea5e9;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* GLOBAL UTILITIES */
+.text-teal { color: var(--primary-teal) !important; }
+.text-optimal { color: var(--color-optimal) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-failure { color: var(--color-failure) !important; }
+.text-info { color: var(--color-info) !important; }
+
+.bg-panel { background-color: var(--bg-panel); }
+
+/* FORCE BRIGHTER GREY EVERYWHERE */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }

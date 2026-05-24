@@ -1,0 +1,33 @@
+/* Container */
+.bg-panel {
+  background-color: var(--bg-panel);
+}
+
+/* Status Dots */
+.dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.bg-teal {
+  background-color: var(--primary-teal);
+  box-shadow: 0 0 8px var(--primary-teal);
+}
+
+.bg-danger {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.bg-warning {
+  background-color: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+/* Last item border fix */
+.log-item:last-child {
+  border-bottom: none !important;
+}

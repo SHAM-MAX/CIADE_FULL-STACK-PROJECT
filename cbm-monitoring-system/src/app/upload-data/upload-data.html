@@ -1,0 +1,55 @@
+<h4 class="mb-4 fw-bold">Upload Sensor Data</h4>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card bg-panel border-secondary p-5 text-center upload-zone">
+      <div class="mb-4">
+        <i class="bi bi-cloud-arrow-up text-teal" style="font-size: 3rem"></i>
+      </div>
+      <h5 class="text-white">
+        Select a sensor data file
+      </h5>
+      <p class="text-muted small">Supports CSV, XLSX, XLS files up to 10MB</p>
+
+      <input
+        #fileInput
+        type="file"
+        class="d-none"
+        accept=".csv,.xlsx,.xls"
+        (change)="onFileSelected($event)"
+      />
+
+      <div class="mt-4 d-flex gap-2 justify-content-center">
+        <button class="btn btn-teal px-4 py-2" type="button" (click)="fileInput.click()">Select File</button>
+        <button class="btn btn-outline-light px-4 py-2" type="button" (click)="uploadFile()" [disabled]="isUploading || !selectedFile">
+          <span *ngIf="isUploading" class="spinner-border spinner-border-sm me-1"></span>
+          Upload
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="selectedFile" class="mt-4 card bg-panel border-0 p-3">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-white small"><i class="bi bi-file-earmark-spreadsheet me-2"></i>{{ selectedFile.name }}</span>
+        <span class="text-teal small">{{ isUploading ? 'Uploading' : 'Ready' }}</span>
+      </div>
+      <div class="progress" style="height: 6px; background-color: #1e293b">
+        <div class="progress-bar bg-teal" [style.width]="isUploading ? '60%' : '100%'"></div>
+      </div>
+    </div>
+
+    <div *ngIf="uploadMessage" class="alert alert-success bg-success bg-opacity-10 border-success text-success mt-3">
+      {{ uploadMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger mt-3">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card bg-panel border border-dark-subtle p-3">
+      <h6 class="text-white fw-bold mb-3">Upload Status</h6>
+      <small class="text-muted">Uploads are sent as multipart/form-data to the backend sensor upload API.</small>
+    </div>
+  </div>
+</div>

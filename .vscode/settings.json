@@ -1,0 +1,14 @@
+{
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.project.excludedPaths": [
+        "Archive/__MACOSX/**",
+        "Archive/ConditionMonitorSystem/target/generated-test-sources/**"
+    ],
+    "java.import.exclusions": [
+        "**/Archive/__MACOSX/**",
+        "**/target/generated-test-sources/**"
+    ],
+    "files.exclude": {
+        "Archive/__MACOSX": true
+    }
+}

@@ -1,0 +1,5 @@
+Alert ID,Machine Code,Severity,Status,Message,Triggered At,Resolved At
+7,NWF-OMA-CLG-318,CRITICAL,OPEN,"Ammonia cooling compressor has excessive vibration and high casing temperature",2026-05-24T03:07:10.787300,
+6,NWF-FRE-FIL-219,WARNING,OPEN,"Filling servo motor temperature is above normal operating envelope",2026-05-23T11:07:10.787300,
+8,NWF-OMA-PKG-205,WARNING,ACKNOWLEDGED,"Packaging servo load variation indicates belt tension drift",2026-05-22T13:07:10.787300,
+5,NWF-FRE-CMP-447,INFO,RESOLVED,"Utility compressor oil temperature normalized after filter replacement",2026-05-15T13:07:10.787300,2026-05-15T19:07:10.787300

@@ -1,0 +1,112 @@
+<!-- ================= LOGIN MODE (NO SIDEBAR, NO TOPBAR) ================= -->
+<div *ngIf="!showSidebar" class="w-100 vh-100">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- ================= APP MODE (SIDEBAR + TOPBAR + CONTENT) ================= -->
+<div *ngIf="showSidebar" class="d-flex vh-100">
+
+  <!-- ================= SIDEBAR ================= -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="d-flex align-items-center gap-3">
+        <div class="logo-box">
+          <i class="bi bi-cpu fs-4 text-teal"></i>
+        </div>
+        <div>
+          <h5 class="mb-0 fw-bold">CAIDE</h5>
+          <small class="text-muted" style="font-size: 0.65rem">CBM System</small>
+        </div>
+      </div>
+    </div>
+
+    <ul class="list-unstyled components">
+      <li *ngFor="let item of navItems" routerLinkActive="active" [hidden]="!canShow(item)">
+        <a [routerLink]="item.path"><i class="bi" [ngClass]="item.icon"></i> {{ item.label }}</a>
+      </li>
+    </ul>
+
+    <div class="mt-auto p-3">
+      <div class="user-profile d-flex align-items-center gap-3 p-2 rounded">
+        <div class="avatar">{{ user?.name?.charAt(0) || 'U' }}</div>
+        <div>
+          <h6 class="mb-0 text-white" style="font-size: 0.9rem">
+            {{ user?.name || 'User' }}
+          </h6>
+          <small class="text-muted" style="font-size: 0.7rem">
+            {{ user?.role || 'OPERATOR' }}
+          </small>
+        </div>
+      </div>
+
+      <div class="mt-3 px-2">
+        <small (click)="openSettings()" class="d-block text-muted mb-2" style="cursor: pointer">
+          <i class="bi bi-gear me-2"></i> Settings
+        </small>
+        <small (click)="logout()" class="d-block text-muted" style="cursor: pointer">
+          <i class="bi bi-box-arrow-right me-2"></i> Logout
+        </small>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <div class="flex-grow-1 overflow-auto" id="content">
+
+    <!-- TOP BAR -->
+    <div class="d-flex justify-content-between align-items-center mb-5 pt-2 px-4">
+      <h4 class="fw-bold m-0">System Overview</h4>
+
+      <div class="position-relative">
+        <div style="cursor: pointer" (click)="toggleNotifications()">
+          <i class="bi bi-bell fs-5 text-white"></i>
+          <span *ngIf="notifications.length > 0"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            style="font-size: 0.6rem">
+            {{ notifications.length }}
+          </span>
+        </div>
+
+        <div *ngIf="showNotifications" class="notification-dropdown card bg-panel border border-dark-subtle shadow-lg">
+
+          <div class="card-header d-flex justify-content-between align-items-center py-2 px-3">
+            <h6 class="mb-0 text-white fw-bold small">Notifications</h6>
+            <small (click)="clearNotifications()" class="text-teal" style="cursor: pointer; font-size: 0.7rem">
+              Clear All
+            </small>
+          </div>
+
+          <ul class="list-group list-group-flush">
+            <li *ngIf="notifications.length === 0" class="list-group-item bg-transparent text-center py-4">
+              <i class="bi bi-bell-slash text-muted fs-4 mb-2 d-block"></i>
+              <small class="text-muted">No new alerts</small>
+            </li>
+
+            <li *ngFor="let note of notifications"
+              class="list-group-item bg-transparent border-bottom border-dark-subtle px-3 py-3">
+              <div class="d-flex gap-3">
+                <div class="icon-circle-sm" [ngClass]="'text-' + note.type + ' bg-' + note.type + '-subtle'">
+                  <i class="bi" [ngClass]="note.icon"></i>
+                </div>
+                <div>
+                  <p class="mb-0 text-white small fw-bold">{{ note.title }}</p>
+                  <small class="text-muted">{{ note.time }}</small>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="card-footer text-center py-1">
+            <small (click)="viewAllNotifications()" class="text-teal" style="cursor: pointer; font-size: 0.65rem">
+              View all history
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTED PAGE CONTENT -->
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

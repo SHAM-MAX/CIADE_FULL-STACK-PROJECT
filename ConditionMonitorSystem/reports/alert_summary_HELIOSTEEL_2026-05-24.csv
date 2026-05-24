@@ -1,0 +1,5 @@
+Alert ID,Machine Code,Severity,Status,Message,Triggered At,Resolved At
+11,HLS-GRY-CMP-214,CRITICAL,OPEN,"Blast furnace compressor vibration exceeds shutdown advisory threshold",2026-05-24T01:07:10.787300,
+9,HLS-RNO-CLG-337,WARNING,OPEN,"Furnace cooling pump temperature rise suggests fouled heat exchanger",2026-05-23T15:07:10.787300,
+10,HLS-GRY-HYD-430,WARNING,OPEN,"Rolling mill hydraulic motor load is cycling outside expected band",2026-05-22T22:07:10.787300,
+12,HLS-GRY-TUR-101,WARNING,ACKNOWLEDGED,"Turbine lube oil pump shows early bearing degradation signature",2026-05-21T13:07:10.787300,

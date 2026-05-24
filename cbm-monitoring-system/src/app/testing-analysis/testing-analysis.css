@@ -1,0 +1,46 @@
+/* Input Fields */
+.form-control:focus {
+  background-color: #111827;
+  border-color: var(--primary-teal);
+  color: white;
+  box-shadow: none;
+}
+
+/* Button */
+.btn-teal {
+  background-color: var(--primary-teal);
+  color: #000;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s;
+}
+.btn-teal:hover {
+  box-shadow: 0 0 15px rgba(0, 208, 156, 0.4);
+}
+.btn-teal:disabled {
+  background-color: #0d4e3f;
+  color: #666;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.animate-pulse {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Results Styling */
+.alert-danger {
+  color: #ff6b6b;
+}

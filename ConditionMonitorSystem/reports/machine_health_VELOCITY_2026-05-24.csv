@@ -1,0 +1,3 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+VELO-MTR-001,"Robotic Arm Servo","Pune Factory - Robotics",OPTIMAL,3200,80.0,3.5,2026-05-24T14:08:22.855199
+VELO-MTR-002,"Main Production Motor","Pune Factory - Production",FAILURE,2100,100.0,7.0,2026-05-24T14:08:22.855199

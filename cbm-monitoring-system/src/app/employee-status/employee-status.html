@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold m-0">Employee Management</h4>
+</div>
+
+<div *ngIf="isLoading" class="text-center text-muted py-4">
+  <span class="spinner-border spinner-border-sm me-2"></span>Loading employees...
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger">
+  {{ errorMessage }}
+</div>
+
+<div class="card bg-panel border-0 rounded-3 overflow-hidden shadow-sm">
+  <table class="table table-borderless mb-0 align-middle">
+    <thead>
+      <tr class="text-uppercase small">
+        <th class="ps-4">Username</th>
+        <th>Role</th>
+        <th class="text-end pe-4">ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees" class="hover-row">
+        <td class="ps-4">
+          <div class="d-flex align-items-center">
+            <div class="avatar-small me-3">{{ emp.username.charAt(0) }}</div>
+            <span class="fw-bold">{{ emp.username }}</span>
+          </div>
+        </td>
+
+        <td>
+          <span
+            class="badge rounded-pill px-3 py-2"
+            [ngClass]="emp.role === 'ADMIN' ? 'badge-admin' : 'badge-user'"
+          >
+            {{ emp.role }}
+          </span>
+        </td>
+
+        <td class="text-end pe-4 text-muted small">{{ emp.id }}</td>
+      </tr>
+
+      <tr *ngIf="!isLoading && employees.length === 0">
+        <td colspan="3" class="text-center text-muted py-4">No employees found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold m-0">System Reports</h4>
+  <div class="d-flex gap-2">
+    <input
+      type="text"
+      class="form-control form-control-sm bg-panel border-secondary text-white"
+      placeholder="Search reports..."
+      style="width: 200px"
+      [(ngModel)]="searchTerm"
+    />
+    <button class="btn btn-teal btn-sm" (click)="exportPredictions()" [disabled]="isExporting">
+      <span *ngIf="isExporting" class="spinner-border spinner-border-sm me-1"></span>
+      <i *ngIf="!isExporting" class="bi bi-download me-1"></i> Export CSV
+    </button>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="text-center text-muted py-4">
+  <span class="spinner-border spinner-border-sm me-2"></span>Loading reports...
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger">
+  {{ errorMessage }}
+</div>
+
+<div class="card bg-panel border-0 rounded-3">
+  <div class="list-group list-group-flush bg-transparent">
+    <div
+      *ngFor="let report of filteredReports"
+      class="list-group-item bg-transparent border-dark-subtle d-flex align-items-center justify-content-between p-3 hover-item"
+    >
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon-box bg-success bg-opacity-10 text-success">
+          <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+        </div>
+        <div>
+          <h6 class="text-white mb-0">{{ report.filename }}</h6>
+          <small class="text-muted">{{ report.date }}</small>
+        </div>
+      </div>
+
+      <span class="badge rounded-pill bg-success bg-opacity-25 text-success">Ready</span>
+    </div>
+
+    <div *ngIf="!isLoading && filteredReports.length === 0" class="text-center text-muted py-4">
+      No reports found
+    </div>
+  </div>
+</div>

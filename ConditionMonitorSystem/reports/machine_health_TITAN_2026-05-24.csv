@@ -1,0 +1,4 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+TITAN-MTR-001,"Hydraulic Press Motor","Chennai Plant - Line A",OPTIMAL,1450,90.0,4.5,2026-05-24T14:08:22.855199
+TITAN-MTR-002,"Cooling Pump Motor","Chennai Plant - Cooling Zone",WARNING,2900,85.0,5.0,2026-05-24T14:08:22.855199
+TITAN-MTR-003,"Conveyor Drive Motor","Chennai Plant - Conveyor Section",FAILURE,1750,95.0,6.0,2026-05-24T14:08:22.855199

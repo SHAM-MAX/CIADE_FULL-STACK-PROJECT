@@ -1,0 +1,28 @@
+/* Dashed Border for Drop Zone */
+.upload-zone {
+  border-style: dashed !important;
+  border-width: 2px !important;
+  background-color: rgba(21, 26, 35, 0.5); /* Slightly transparent panel */
+  transition: all 0.3s ease;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary-teal) !important;
+  background-color: rgba(0, 208, 156, 0.05);
+}
+
+/* Button Styling */
+.btn-teal {
+  background-color: var(--primary-teal);
+  color: #000;
+  font-weight: 600;
+  border: none;
+}
+.btn-teal:hover {
+  background-color: #00b88d;
+}
+
+/* Progress Bar Color */
+.bg-teal { 
+  background-color: var(--primary-teal); 
+}

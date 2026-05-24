@@ -1,0 +1,63 @@
+<h4 class="fw-bold mb-4">System Audit Logs</h4>
+
+<div class="card bg-panel border-0 rounded-3 p-4">
+  <div class="d-flex gap-2 mb-3 pb-3 border-bottom border-dark-subtle">
+    <input
+      type="text"
+      class="form-control form-control-sm bg-dark border-dark-subtle text-white"
+      placeholder="Filter by user"
+      [(ngModel)]="usernameFilter"
+    />
+    <input
+      type="text"
+      class="form-control form-control-sm bg-dark border-dark-subtle text-white"
+      placeholder="Filter by action"
+      [(ngModel)]="actionFilter"
+    />
+    <button class="btn btn-teal btn-sm px-3" type="button" (click)="loadLogs(0)">Apply</button>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center text-muted py-4">
+    <span class="spinner-border spinner-border-sm me-2"></span>Loading audit logs...
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div class="d-flex flex-column gap-3">
+    <div
+      *ngFor="let log of logs"
+      class="d-flex align-items-start gap-3 pb-3 border-bottom border-dark-subtle log-item"
+    >
+      <div class="mt-1">
+        <span class="dot bg-teal"></span>
+      </div>
+
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between">
+          <h6 class="text-white mb-0 fw-bold">{{ log.action }}</h6>
+          <small class="text-muted">{{ log.timestamp | date : 'short' }}</small>
+        </div>
+        <p class="text-muted small mb-0 mt-1">{{ log.details }}</p>
+        <small class="text-teal" style="font-size: 0.7rem">User: {{ log.username }}</small>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && logs.length === 0 && !errorMessage" class="text-center text-muted py-4">
+    No audit logs found
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center pt-3 mt-2">
+    <small class="text-muted">Page {{ pageIndex + 1 }} of {{ totalPages || 1 }}</small>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-light btn-sm" type="button" (click)="loadLogs(pageIndex - 1)" [disabled]="pageIndex === 0 || isLoading">
+        Previous
+      </button>
+      <button class="btn btn-outline-light btn-sm" type="button" (click)="loadLogs(pageIndex + 1)" [disabled]="!!page?.last || isLoading">
+        Next
+      </button>
+    </div>
+  </div>
+</div>

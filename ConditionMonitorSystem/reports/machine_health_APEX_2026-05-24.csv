@@ -1,0 +1,3 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+APEX-MTR-001,"Assembly Line Motor","Bangalore Unit - Assembly",OPTIMAL,1600,88.0,4.8,2026-05-24T14:08:22.855199
+APEX-MTR-002,"Industrial Fan Motor","Bangalore Unit - Ventilation",WARNING,3000,92.0,5.5,2026-05-24T14:08:22.855199

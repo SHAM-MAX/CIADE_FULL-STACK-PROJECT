@@ -1,0 +1,24 @@
+.bg-panel { background-color: var(--bg-panel); }
+.text-teal { color: var(--primary-teal); }
+
+.btn-teal {
+  background-color: var(--primary-teal);
+  color: #000;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 0 15px rgba(0, 208, 156, 0.3);
+  transition: all 0.2s;
+}
+
+.btn-teal:hover {
+  background-color: #00b88d;
+  box-shadow: 0 0 25px rgba(0, 208, 156, 0.5);
+  transform: translateY(-1px);
+}
+
+.form-control:focus {
+  background-color: var(--bg-panel);
+  border-color: var(--primary-teal);
+  color: white;
+  box-shadow: none;
+}

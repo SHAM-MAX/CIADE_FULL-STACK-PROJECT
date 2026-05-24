@@ -1,0 +1,174 @@
+<h4 class="fw-bold mb-4">Account Settings</h4>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card bg-panel border-0 p-4 text-center">
+      <div class="position-relative d-inline-block mx-auto mb-3">
+        <div
+          class="avatar-large bg-dark-subtle text-teal fs-1 fw-bold rounded-circle d-flex align-items-center justify-content-center"
+          style="width: 100px; height: 100px"
+        >
+          {{ user.name.charAt(0) }}
+        </div>
+      </div>
+      <h5 class="text-white fw-bold mb-1">{{ user.name }}</h5>
+      <p class="text-muted small mb-3">{{ user.role }}</p>
+      <div class="d-flex justify-content-center gap-2 mb-4">
+        <span class="badge bg-success bg-opacity-25 text-success">Active</span>
+        <span class="badge bg-info bg-opacity-25 text-info">Admin Access</span>
+      </div>
+      <div class="text-start border-top border-dark-subtle pt-4">
+        <small class="text-muted d-block mb-2">Email Address</small>
+        <p class="text-white mb-3">{{ user.email }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card bg-panel border-0 p-4 h-100">
+      <ul class="nav nav-tabs border-dark-subtle mb-4" style="cursor: pointer">
+        <li class="nav-item">
+          <a
+            class="nav-link border-0"
+            [class.active]="activeTab === 'profile'"
+            [class.text-teal]="activeTab === 'profile'"
+            [class.border-bottom]="activeTab === 'profile'"
+            [class.border-teal]="activeTab === 'profile'"
+            [class.text-muted]="activeTab !== 'profile'"
+            (click)="switchTab('profile')"
+          >
+            Profile Edit
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link border-0"
+            [class.active]="activeTab === 'security'"
+            [class.text-teal]="activeTab === 'security'"
+            [class.border-bottom]="activeTab === 'security'"
+            [class.border-teal]="activeTab === 'security'"
+            [class.text-muted]="activeTab !== 'security'"
+            (click)="switchTab('security')"
+          >
+            Security
+          </a>
+        </li>
+      </ul>
+
+      <form *ngIf="activeTab === 'profile'">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label text-muted small">Full Name</label>
+            <input
+              type="text"
+              class="form-control bg-dark border-dark-subtle text-white"
+              [(ngModel)]="user.name"
+              name="name"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small">Job Title</label>
+            <input
+              type="text"
+              class="form-control bg-dark border-dark-subtle text-white"
+              [(ngModel)]="user.role"
+              name="role"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small">Email Address</label>
+          <input
+            type="email"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="user.email"
+            name="email"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small">Bio / Description</label>
+          <textarea
+            class="form-control bg-dark border-dark-subtle text-white"
+            rows="3"
+            [(ngModel)]="user.bio"
+            name="bio"
+          ></textarea>
+        </div>
+
+        <h6 class="text-white fw-bold mt-4 mb-3">Notification Preferences</h6>
+        <div class="form-check form-switch mb-2">
+          <input
+            class="form-check-input bg-teal"
+            type="checkbox"
+            id="emailAlerts"
+            [(ngModel)]="notifications.emailAlerts"
+            name="emailAlerts"
+          />
+          <label class="form-check-label text-muted" for="emailAlerts"
+            >Email Alerts for Critical Failures</label
+          >
+        </div>
+
+        <div class="d-flex justify-content-end gap-3 mt-4">
+          <button (click)="saveChanges()" class="btn btn-teal px-4">Save Changes</button>
+        </div>
+      </form>
+
+      <form *ngIf="activeTab === 'security'">
+        <h6 class="text-white fw-bold mb-4">Change Password</h6>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small">Current Password</label>
+          <input
+            type="password"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="security.currentPassword"
+            name="currPass"
+          />
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <label class="form-label text-muted small">New Password</label>
+            <input
+              type="password"
+              class="form-control bg-dark border-dark-subtle text-white"
+              [(ngModel)]="security.newPassword"
+              name="newPass"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small">Confirm New Password</label>
+            <input
+              type="password"
+              class="form-control bg-dark border-dark-subtle text-white"
+              [(ngModel)]="security.confirmPassword"
+              name="confPass"
+            />
+          </div>
+        </div>
+
+        <div
+          class="alert alert-warning border-warning bg-warning bg-opacity-10 d-flex align-items-center mb-4"
+        >
+          <i class="bi bi-shield-lock fs-4 me-3"></i>
+          <span class="small"
+            >To ensure account security, you will be logged out of all other devices after changing
+            your password.</span
+          >
+        </div>
+
+        <div class="d-flex justify-content-end gap-3">
+          <button (click)="updatePassword()" class="btn btn-teal px-4" [disabled]="isSaving">
+            <span *ngIf="!isSaving">Update Password</span>
+            <span *ngIf="isSaving">
+              <span class="spinner-border spinner-border-sm me-2"></span> Updating...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

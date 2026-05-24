@@ -1,0 +1,111 @@
+.wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* SIDEBAR STYLING */
+#sidebar {
+  min-width: 260px;
+  max-width: 260px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.sidebar-header {
+  padding: 0 24px 30px 24px;
+}
+
+.logo-box {
+  width: 40px; height: 40px;
+  background: rgba(0, 208, 156, 0.1); /* Teal opacity */
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(0, 208, 156, 0.2);
+}
+
+#sidebar ul.components { padding: 0 12px; }
+
+#sidebar ul li { margin-bottom: 4px; }
+
+#sidebar ul li a {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+#sidebar ul li a:hover {
+  background: var(--bg-hover);
+  color: #fff;
+}
+
+/* ACTIVE STATE (The Teal Gradient Pill) */
+#sidebar ul li.active a {
+  background: linear-gradient(90deg, var(--primary-teal), #00b88d);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 208, 156, 0.25);
+}
+
+.user-profile:hover { background: var(--bg-hover); cursor: pointer; }
+
+.avatar {
+  width: 36px; height: 36px;
+  background: #1e293b;
+  color: var(--primary-teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold;
+}
+
+#content {
+  width: 100%;
+  padding: 24px 32px;
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+  position: absolute;
+  top: 40px;
+  right: -10px;
+  width: 300px;
+  z-index: 1000;
+  border-radius: 12px;
+  background-color: #151a23; /* Dark Panel Color */
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Icons in the list */
+.icon-circle-sm {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* Color Utilities for Icons */
+.bg-danger-subtle { background-color: rgba(239, 68, 68, 0.15); }
+.bg-success-subtle { background-color: rgba(16, 185, 129, 0.15); }
+.bg-info-subtle { background-color: rgba(14, 165, 233, 0.15); }
+
+/* Hover Effect */
+.hover-item:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  cursor: pointer;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

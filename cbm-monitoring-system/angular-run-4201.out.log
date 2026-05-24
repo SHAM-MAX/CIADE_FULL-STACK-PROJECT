@@ -1,0 +1,61 @@
+
+> cbm-monitoring-system@0.0.0 start
+> ng serve --port 4201
+
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m           [2m | [22m [1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m          [2m | [22m[36m381.86 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m            [2m | [22m [36m29.81 kB[39m[2m | [22m
+[32mchunk-7YTFZX3K.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m1.93 kB[39m[2m | [22m
+[32mchunk-MVOV2E6V.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m1.14 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m   [2m | [22m[1m414.75 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m           [2m | [22m [1mRaw size[22m
+[32mchunk-JTCXUMBF.js[39m  [2m | [22m[2mdashboard[22m       [2m | [22m [36m27.37 kB[39m[2m | [22m
+[32mchunk-6YE6ZQ55.js[39m  [2m | [22m[2msettings[22m        [2m | [22m [36m25.93 kB[39m[2m | [22m
+[32mchunk-J4XNOHHG.js[39m  [2m | [22m[2mtesting-analysis[22m[2m | [22m [36m20.90 kB[39m[2m | [22m
+[32mchunk-64VGKBLW.js[39m  [2m | [22m[2mlogin[22m           [2m | [22m [36m16.36 kB[39m[2m | [22m
+[32mchunk-A2TYJ4DL.js[39m  [2m | [22m[2mindustry-data[22m   [2m | [22m [36m14.61 kB[39m[2m | [22m
+[32mchunk-AFQEF6IB.js[39m  [2m | [22m[2maudit-logs[22m      [2m | [22m [36m14.20 kB[39m[2m | [22m
+[32mchunk-TEJ3YFNR.js[39m  [2m | [22m[2mreports[22m         [2m | [22m [36m13.10 kB[39m[2m | [22m
+[32mchunk-545FPNXL.js[39m  [2m | [22m[2mreset-password[22m  [2m | [22m [36m12.53 kB[39m[2m | [22m
+[32mchunk-5K4O3SOJ.js[39m  [2m | [22m[2mupload-data[22m     [2m | [22m [36m12.39 kB[39m[2m | [22m
+[32mchunk-VYRGILW4.js[39m  [2m | [22m[2memployee-status[22m [2m | [22m [36m11.29 kB[39m[2m | [22m
+[32mchunk-JHAQ4NUN.js[39m  [2m | [22m[2mforgot-password[22m [2m | [22m  [36m9.76 kB[39m[2m | [22m
+[32mchunk-D2ASZZAR.js[39m  [2m | [22m[2mverify-otp[22m      [2m | [22m  [36m8.84 kB[39m[2m | [22m
+[32mchunk-6EPLGFSD.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m5.84 kB[39m[2m | [22m
+
+Application bundle generation complete. [8.581 seconds] - 2026-05-24T06:36:20.819Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4201[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m           [2m | [22m [1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m          [2m | [22m[36m381.86 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m            [2m | [22m [36m29.81 kB[39m[2m | [22m
+[32mchunk-7YTFZX3K.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m1.93 kB[39m[2m | [22m
+[32mchunk-MVOV2E6V.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m1.14 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m   [2m | [22m[1m414.75 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m           [2m | [22m [1mRaw size[22m
+[32mchunk-JTCXUMBF.js[39m  [2m | [22m[2mdashboard[22m       [2m | [22m [36m27.37 kB[39m[2m | [22m
+[32mchunk-6YE6ZQ55.js[39m  [2m | [22m[2msettings[22m        [2m | [22m [36m25.93 kB[39m[2m | [22m
+[32mchunk-J4XNOHHG.js[39m  [2m | [22m[2mtesting-analysis[22m[2m | [22m [36m20.90 kB[39m[2m | [22m
+[32mchunk-64VGKBLW.js[39m  [2m | [22m[2mlogin[22m           [2m | [22m [36m16.36 kB[39m[2m | [22m
+[32mchunk-A2TYJ4DL.js[39m  [2m | [22m[2mindustry-data[22m   [2m | [22m [36m14.61 kB[39m[2m | [22m
+[32mchunk-AFQEF6IB.js[39m  [2m | [22m[2maudit-logs[22m      [2m | [22m [36m14.20 kB[39m[2m | [22m
+[32mchunk-TEJ3YFNR.js[39m  [2m | [22m[2mreports[22m         [2m | [22m [36m13.10 kB[39m[2m | [22m
+[32mchunk-545FPNXL.js[39m  [2m | [22m[2mreset-password[22m  [2m | [22m [36m12.53 kB[39m[2m | [22m
+[32mchunk-5K4O3SOJ.js[39m  [2m | [22m[2mupload-data[22m     [2m | [22m [36m12.39 kB[39m[2m | [22m
+[32mchunk-VYRGILW4.js[39m  [2m | [22m[2memployee-status[22m [2m | [22m [36m11.29 kB[39m[2m | [22m
+[32mchunk-JHAQ4NUN.js[39m  [2m | [22m[2mforgot-password[22m [2m | [22m  [36m9.76 kB[39m[2m | [22m
+[32mchunk-D2ASZZAR.js[39m  [2m | [22m[2mverify-otp[22m      [2m | [22m  [36m8.84 kB[39m[2m | [22m
+[32mchunk-6EPLGFSD.js[39m  [2m | [22m[2m-[22m               [2m | [22m  [36m5.84 kB[39m[2m | [22m
+
+Application bundle generation complete. [3.774 seconds] - 2026-05-24T06:42:31.680Z
+

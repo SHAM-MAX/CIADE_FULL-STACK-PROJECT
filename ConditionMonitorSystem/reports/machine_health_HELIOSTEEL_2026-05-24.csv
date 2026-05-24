@@ -1,0 +1,9 @@
+Machine Code,Machine Name,Location,Status,RPM Rated,Temperature Limit,Vibration Limit,Last Updated
+HLS-RNO-CMP-449,"Reno Instrument Air Compressor 449","Reno Fabrication Plant - Utility Room",OPTIMAL,3000,88.0,6.0,2026-05-24T12:52:10.787300
+HLS-RNO-CLG-337,"Reno Furnace Cooling Pump 337","Reno Fabrication Plant - Cooling Tower",WARNING,2250,84.0,5.8,2026-05-24T12:52:10.787300
+HLS-RNO-PKG-221,"Reno Crating Packaging Motor 221","Reno Fabrication Plant - Dispatch Line",OPTIMAL,1500,76.0,5.0,2026-05-24T12:52:10.787300
+HLS-RNO-CNC-116,"Reno Precision CNC Axis Drive 116","Reno Fabrication Plant - Machining Bay",OPTIMAL,4200,78.0,5.2,2026-05-24T12:52:10.787300
+HLS-GRY-HYD-430,"Gary Rolling Mill Hydraulic Motor 430","Gary Energy Works - Hot Rolling Mill",WARNING,1480,92.0,6.4,2026-05-24T12:52:10.787300
+HLS-GRY-CNV-325,"Gary Slab Transfer Conveyor Motor 325","Gary Energy Works - Transfer Bed",OPTIMAL,1180,86.0,6.1,2026-05-24T12:52:10.787300
+HLS-GRY-CMP-214,"Gary Blast Furnace Compressor 214","Gary Energy Works - Furnace Utility Deck",FAILURE,3200,94.0,6.8,2026-05-24T12:52:10.787300
+HLS-GRY-TUR-101,"Gary Turbine Lube Oil Pump 101","Gary Energy Works - Turbine Hall",WARNING,3600,90.0,6.5,2026-05-24T12:52:10.787300

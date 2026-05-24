@@ -1,0 +1,44 @@
+/* Card Utilities */
+.bg-panel {
+  background-color: var(--bg-panel);
+}
+
+.icon-circle {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* GREEN (Plant) Styles */
+.text-optimal { color: var(--color-optimal); }
+.bg-optimal-subtle { background-color: rgba(16, 185, 129, 0.15); }
+.border-optimal { border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* BLUE (Industry) Styles - NEW */
+.text-info { color: #0ea5e9 !important; } 
+.bg-info-subtle { background-color: rgba(14, 165, 233, 0.15); }
+.border-info { border: 1px solid rgba(14, 165, 233, 0.3); }
+
+
+/* Glow Effect */
+.glow-bg {
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 150px; height: 150px;
+  background: var(--color-optimal);
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.display-4 {
+  font-size: 3rem;
+  letter-spacing: -1px;
+}
+
+.alert {
+  background-color: var(--bg-panel);
+  border: none;
+  border-left: 4px solid var(--primary-teal);
+}

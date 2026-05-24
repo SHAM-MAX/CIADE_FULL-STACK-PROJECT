@@ -1,0 +1,125 @@
+<h4 class="fw-bold mb-4">AI Predictive Analysis</h4>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card bg-panel border-0 p-4 h-100">
+      <h6 class="text-white fw-bold mb-4">
+        <i class="bi bi-sliders me-2 text-teal"></i>Live Sensor Inputs
+      </h6>
+
+      <form>
+        <div class="mb-3">
+          <label class="form-label text-muted small">Motor ID</label>
+          <input
+            type="text"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="motorId"
+            name="motorId"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small">Vibration (mm/s)</label>
+          <input
+            type="number"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="vibration"
+            name="vibration"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small">Temperature (°C)</label>
+          <input
+            type="number"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="temperature"
+            name="temperature"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label text-muted small">Rotational Speed (RPM)</label>
+          <input
+            type="number"
+            class="form-control bg-dark border-dark-subtle text-white"
+            [(ngModel)]="rpm"
+            name="rpm"
+          />
+        </div>
+
+        <button
+          type="button"
+          (click)="runAnalysis()"
+          class="btn btn-teal w-100 py-2"
+          [disabled]="isAnalyzing"
+        >
+          <span *ngIf="!isAnalyzing"><i class="bi bi-cpu me-2"></i>Run Diagnosis</span>
+          <span *ngIf="isAnalyzing" class="spinner-border spinner-border-sm" role="status"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div
+      class="card bg-panel border-0 p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center position-relative overflow-hidden"
+    >
+      <div *ngIf="!isAnalyzing && !showResult">
+        <i class="bi bi-robot text-muted opacity-25" style="font-size: 5rem"></i>
+        <h5 class="text-muted mt-3">Waiting for data...</h5>
+        <p class="text-muted small">Enter sensor parameters and click Run Diagnosis.</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger w-100">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="isAnalyzing">
+        <div
+          class="spinner-border text-teal mb-3"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        ></div>
+        <h5 class="text-white animate-pulse">Analyzing Pattern Signatures...</h5>
+        <p class="text-muted small">Comparing against 50,000 failure models</p>
+      </div>
+
+      <div *ngIf="showResult && result" class="w-100 text-start animate-fade-in">
+        <div class="alert border-2 d-flex align-items-center mb-4 bg-opacity-10" [ngClass]="statusClass">
+          <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
+          <div>
+            <h5 class="fw-bold text-white mb-0">Diagnosis: {{ result.status }}</h5>
+            <small>Confidence Score: {{ result.confidence | number : '1.0-1' }}%</small>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-6">
+            <h6 class="text-muted small text-uppercase">Predicted RUL</h6>
+            <h2 class="text-white fw-bold">{{ result.rule }} Days</h2>
+            <small class="text-warning"><i class="bi bi-arrow-down"></i> {{ result.status }}</small>
+          </div>
+          <div class="col-6">
+            <h6 class="text-muted small text-uppercase">Root Cause</h6>
+            <h2 class="text-white fw-bold">Rule {{ result.rule }}</h2>
+            <small class="text-muted">Backend prediction model</small>
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-white mb-2">Recommended Actions:</h6>
+        <ul class="list-group list-group-flush bg-transparent">
+          <li class="list-group-item bg-transparent text-muted ps-0">
+            <i class="bi bi-check-circle text-teal me-2"></i>Schedule lubrication for Bearing #3
+          </li>
+          <li class="list-group-item bg-transparent text-muted ps-0">
+            <i class="bi bi-check-circle text-teal me-2"></i>Reduce load by 15% until maintenance
+          </li>
+          <li class="list-group-item bg-transparent text-muted ps-0">
+            <i class="bi bi-check-circle text-teal me-2"></i>Order replacement part: SKF-6205
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
